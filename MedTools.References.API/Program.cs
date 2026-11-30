@@ -9,8 +9,10 @@ public sealed class Program
     {
         var builder = WebApplication.CreateBuilder();
 
-        builder.Services.AddMedToolReferenceServices();
-        builder.Services.AddDatabaseServices(builder.Configuration);
+        builder.Services
+            .AddMedToolReferenceServices()
+            .AddDatabaseServices(builder.Configuration)
+            .AddWindowsService();
 
         builder.WebHost.ConfigureKestrel(
             options =>
